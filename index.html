@@ -205,10 +205,8 @@
 
     
 function prepareGoogleICD() {
-    const q = document.getElementById('google-icd-input').value.trim();
-    document.getElementById('google-icd-hidden').value = q 
-        ? `${q} mã bệnh ICD 10 BYT 2026` 
-        : `tra cứu mã bệnh ICD 10 thông tư 06/2026/TT-BYT`;
+    const val = document.getElementById('google-icd-input').value.trim();
+    document.getElementById('google-icd-hidden').value = val;
 }
 
 
