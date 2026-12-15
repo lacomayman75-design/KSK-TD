@@ -2,77 +2,92 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="claude:search" content="Công cụ nhập và phân loại sức khỏe (KSK) theo Quyết định 1613/BYT với giao diện y khoa tươi sáng: thể lực, BMI, tuần hoàn, mắt, ghi chú ICD. Có thanh tra cứu mã ICD-10 liên kết tìm trên Google, xuất danh sách ra Excel và PDF.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hệ thống Phân loại KSK - QĐ 1613/BYT</title>
     <style>
-        :root { --primary:#0e7490; --primary2:#06b6d4; --bg-color:#ffffff; --card-bg:#ffffff; --text-main:#0f2a35; --text-muted:#52707c; --border:#a5dbe8; --soft:#f0fbfd; --soft2:#d3eef5; --accent:#10b981;
-            --t1:#16a34a; --t2:#0284c7; --t3:#d97706; --t4:#dc2626; --t5:#7f1d1d; }
-        @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--primary:#22d3ee;--bg-color:#000000;--card-bg:#0b0f12;--text-main:#f1f5f9;--text-muted:#94a3b8;--border:#3a464c;--soft:#151b1f;--soft2:#2a3338} :root:not([data-theme="light"]) body{background-image:none}}
-        :root[data-theme="dark"]{--primary:#22d3ee;--bg-color:#000000;--card-bg:#0b0f12;--text-main:#f1f5f9;--text-muted:#94a3b8;--border:#3a464c;--soft:#151b1f;--soft2:#2a3338} :root[data-theme="dark"] body{background-image:none}
+        :root {
+            --primary: #0284c7; --primary-dark: #0369a1; --primary-light: #e0f2fe;
+            --teal: #0d9488; --bg-color: #f0f9ff; --card-bg: #ffffff;
+            --text-main: #0f172a; --text-muted: #475569; --border: #bae6fd;
+            --t1: #16a34a; --t2: #0284c7; --t3: #d97706; --t4: #dc2626; --t5: #7f1d1d;
+        }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
-        :root { box-sizing: border-box; padding-top: env(safe-area-inset-top,0px); padding-bottom: env(safe-area-inset-bottom,0px); }
-        body { background: var(--bg-color); background-image: radial-gradient(circle at 12% 0%, rgba(6,182,212,.18), transparent 38%), radial-gradient(circle at 95% 8%, rgba(16,185,129,.16), transparent 34%); background-attachment: fixed; color: var(--text-main); padding: 18px; min-height: 100vh; }
-        .app-head { max-width: 1580px; margin: 0 auto 16px; display: flex; align-items: center; gap: 14px; padding: 14px 20px; border-radius: 18px; background: linear-gradient(120deg, #0e7490, #06b6d4 60%, #10b981); color: #fff; box-shadow: 0 6px 18px rgba(14,116,144,.25); }
-        .app-head .cross { width: 46px; height: 46px; border-radius: 14px; background: #fff; color: #dc2626; font-size: 30px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .theme-btn { border: none; cursor: pointer; background: rgba(255,255,255,.22); color: #fff; font-weight: 800; font-size: 15px; padding: 8px 14px; border-radius: 999px; white-space: nowrap; }
-        .app-head h1 { font-size: 22px; font-weight: 800; } .app-head p { font-size: 14px; opacity: .92; margin-top: 2px; }
-        .container { max-width: 1580px; margin: 0 auto; display: grid; grid-template-columns: 580px 1fr; gap: 20px; align-items: start; }
-        .section-box { background: var(--card-bg); border-radius: 18px; padding: 20px; margin-bottom: 18px; box-shadow: 0 4px 14px rgba(14,116,144,.10); border: 2px solid var(--soft2); border-top: 5px solid var(--primary2); }
-        .section-title { font-size: 17px; font-weight: 800; color: var(--primary); text-transform: uppercase; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 2px dashed var(--soft2); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+        body { background: var(--bg-color); color: var(--text-main); padding: 16px; }
+        .top-header {
+            max-width: 1560px; margin: 0 auto 18px auto;
+            background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+            color: #fff; padding: 14px 22px; border-radius: 18px;
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 12px; box-shadow: 0 6px 18px rgba(2, 132, 199, 0.2);
+        }
+        .header-left { display: flex; align-items: center; gap: 14px; }
+        .header-title h1 { font-size: 20px; font-weight: 800; }
+        .header-title p { font-size: 13px; opacity: 0.92; margin-top: 2px; }
+        .header-links { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .nav-link-btn {
+            padding: 10px 16px; border-radius: 12px; font-size: 14px; font-weight: 800;
+            text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+            transition: all 0.2s ease; box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .nav-skcd { background: #ffffff; color: #0369a1; }
+        .nav-skcd:hover { background: #f0f9ff; transform: translateY(-1px); }
+        .nav-qd { background: rgba(255,255,255,0.18); color: #ffffff; border: 1.5px solid rgba(255,255,255,0.65); }
+        .nav-qd:hover { background: rgba(255,255,255,0.28); transform: translateY(-1px); }
+        .container { max-width: 1560px; margin: 0 auto; display: grid; grid-template-columns: 600px 1fr; gap: 20px; align-items: start; }
+        .section-box { background: var(--card-bg); border-radius: 18px; padding: 20px; margin-bottom: 18px; box-shadow: 0 4px 14px rgba(14, 116, 144, 0.06); border: 1.5px solid #e0f2fe; }
+        .section-title { font-size: 17px; font-weight: 800; color: var(--primary-dark); text-transform: uppercase; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid #f0f9ff; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
         .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 12px; }
-        label { display: block; font-size: 15px; font-weight: 700; margin-bottom: 5px; }
-        input, select { width: 100%; padding: 11px; font-size: 20px; font-weight: 700; border: 2px solid var(--border); border-radius: 12px; outline: none; background: var(--card-bg); color: var(--text-main); }
-        input:focus, select:focus { border-color: var(--primary2); box-shadow: 0 0 0 4px rgba(6,182,212,.18); }
+        label { display: block; font-size: 14px; font-weight: 700; color: #334155; margin-bottom: 5px; }
+        input, select { width: 100%; padding: 11px; font-size: 20px; font-weight: 700; border: 2px solid #cbd5e1; border-radius: 12px; outline: none; background: #fff; }
+        input:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15); }
         .gender-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .g-btn { padding: 11px; font-size: 18px; font-weight: 800; border: 2px solid var(--border); border-radius: 12px; background: var(--soft); color: var(--text-main); cursor: pointer; }
-        .g-btn.active { border-color: var(--primary2); background: #cffafe; color: #0e7490; }
-        .badge { padding: 6px 14px; border-radius: 999px; color: #fff; font-weight: 800; font-size: 16px; background: #64748b; display: inline-block; }
-        .note-text { font-size: 14px; color: #b45309; font-weight: 600; margin-top: 6px; }
-        .btn-main { width: 100%; padding: 15px; font-size: 20px; font-weight: 800; border: none; border-radius: 14px; cursor: pointer; background: linear-gradient(120deg, #0891b2, #10b981); color: #fff; margin-bottom: 10px; box-shadow: 0 4px 12px rgba(8,145,178,.3); }
-        .btn-sub { width: 100%; padding: 12px; font-size: 17px; font-weight: 700; border: none; border-radius: 14px; cursor: pointer; background: var(--soft2); color: var(--text-main); }
-        .btn-x { padding: 10px 14px; color: #fff; border: none; border-radius: 10px; font-weight: 800; font-size: 14px; cursor: pointer; }
-        .table-wrap { overflow-x: auto; max-height: 46vh; border: 2px solid var(--soft2); border-radius: 12px; }
+        .g-btn { padding: 11px; font-size: 17px; font-weight: 800; border: 2px solid #cbd5e1; border-radius: 12px; background: #f8fafc; color: #475569; cursor: pointer; }
+        .g-btn.active { border-color: var(--primary); background: var(--primary-light); color: var(--primary-dark); }
+        .badge { padding: 6px 14px; border-radius: 10px; color: #fff; font-weight: 800; font-size: 16px; background: #64748b; display: inline-block; }
+        .note-text { font-size: 14px; color: #0369a1; background: #f0f9ff; padding: 8px 12px; border-radius: 10px; font-weight: 600; margin-top: 6px; border-left: 4px solid var(--primary); }
+        .btn-main { width: 100%; padding: 15px; font-size: 19px; font-weight: 800; border: none; border-radius: 14px; cursor: pointer; background: linear-gradient(135deg, #0284c7, #0d9488); color: #fff; margin-bottom: 10px; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25); }
+        .btn-sub { width: 100%; padding: 12px; font-size: 16px; font-weight: 700; border: 1.5px solid #cbd5e1; border-radius: 14px; cursor: pointer; background: #ffffff; color: var(--text-main); }
+        .table-wrap { overflow-x: auto; max-height: 40vh; border: 1.5px solid #e0f2fe; border-radius: 12px; }
         table { width: 100%; border-collapse: collapse; text-align: left; }
-        th { background: var(--soft); padding: 11px; font-size: 14px; font-weight: 800; border-bottom: 2px solid var(--soft2); position: sticky; top: 0; }
-        td { padding: 11px; font-size: 15px; font-weight: 600; border-bottom: 1px solid var(--soft2); }
-        .btn-medinet { padding: 10px 14px; background: #0f766e; color: #fff; text-decoration: none; border-radius: 10px; font-size: 14px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 6px rgba(15,118,110,.25); }
-        .btn-medinet:hover { background: #115e59; }
-        .search-bar { display: flex; gap: 8px; flex-wrap: wrap; } .search-bar input { flex: 1; min-width: 200px; font-size: 17px; border-radius: 999px; padding-left: 18px; }
-        .btn-google { display: inline-flex; align-items: center; text-decoration: none; padding: 0 20px; min-height: 46px; border: none; border-radius: 999px; background: #1a73e8; color: #fff; font-weight: 800; font-size: 15px; cursor: pointer; }
-        .btn-clear { padding: 0 16px; border: none; border-radius: 999px; background: var(--soft2); color: var(--text-main); font-weight: 700; cursor: pointer; }
-        .hint { font-size: 13px; color: var(--text-muted); margin-top: 8px; }
-        .icd-results { max-height: 260px; overflow-y: auto; margin-top: 10px; border: 2px solid var(--soft2); border-radius: 12px; background: var(--soft); }
-        .icd-item { padding: 9px 12px; border-bottom: 1px solid var(--soft2); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--card-bg); }
-        .icd-item:hover { background: var(--soft); } .icd-code { color: var(--primary); font-size: 16px; font-weight: 800; }
-        .copy-tag { font-size: 12px; background: #cffafe; color: #0e7490; padding: 3px 9px; border-radius: 6px; font-weight: 700; flex-shrink: 0; }
-        .g-link { display: block; padding: 10px 12px; font-size: 14px; font-weight: 800; color: #1a73e8; text-decoration: none; background: var(--card-bg); }
-        #toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom,0px)); transform: translateX(-50%); background: #0f2a35; color: #fff; padding: 12px 20px; border-radius: 999px; font-weight: 700; font-size: 15px; opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 50; max-width: 90vw; }
-        #toast.show { opacity: 1; }
+        th { background: #f0f9ff; color: #0369a1; padding: 11px; font-size: 14px; font-weight: 800; border-bottom: 2px solid #bae6fd; position: sticky; top: 0; }
+        td { padding: 11px; font-size: 15px; font-weight: 600; border-bottom: 1px solid #f1f5f9; }
+        .top-logo { width: 54px; height: 54px; object-fit: contain; border-radius: 50%; border: 2px solid rgba(255,255,255,0.8); background: #fff; padding: 2px; flex-shrink: 0; }
+        .google-icd-bar { display: flex; gap: 8px; margin-bottom: 12px; background: #f0f9ff; padding: 10px; border-radius: 12px; border: 1.5px solid #bae6fd; }
+        .google-icd-bar input { font-size: 15px; padding: 9px 12px; font-weight: 600; }
+        .google-icd-btn { padding: 0 16px; background: #0284c7; color: #fff; border: none; border-radius: 10px; font-weight: 800; font-size: 14px; cursor: pointer; white-space: nowrap; }
+        .google-icd-btn:hover { background: #0369a1; }
+        .icd-frame { width: 100%; height: 440px; border: 1.5px solid #bae6fd; border-radius: 12px; background: #fff; }
         @media (max-width: 1150px) { .container { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
-<header class="app-head"><div class="cross">✚</div><div><h1>Hệ thống Phân loại KSK</h1><p>Quyết định 1613/BYT · Tra cứu ICD-10 · Xuất Excel / PDF</p></div><div id="views" hidden title="Số lượt mở trang được ghi nhận từ người xem có quyền ghi dữ liệu" style="margin-left:auto;background:rgba(255,255,255,.2);padding:8px 14px;border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap">👁 <b id="views-n">0</b> lượt xem</div><button type="button" id="theme-btn" class="theme-btn" onclick="toggleTheme()">🌙 Nền đen</button></header>
-<div id="toast"></div>
+
+<header class="top-header">
+    <div class="header-left">
+        <img src="logo.png" alt="Logo" class="top-logo" onerror="this.style.display='none'">
+        <div class="header-title">
+            <h1>🩺 HỆ THỐNG PHÂN LOẠI KHÁM SỨC KHỎE (QĐ 1613/BYT)</h1>
+            <p>Đánh giá thể lực, BMI, tuần hoàn, thị lực & tra cứu mã bệnh ICD-10</p>
+        </div>
+    </div>
+    <div class="header-links">
+        <a href="https://medinet.org.vn" target="_blank" rel="noopener" class="nav-link-btn nav-skcd">🏥 Đăng nhập Quản lý SKCĐ ↗</a>
+        <a href="https://tytphuongphuthuan.medinet.gov.vn/van-ban-phap-quy/qd-1613byt-qd-ve-viec-ban-hanh-tieu-chuan-phan-loai-suc-khoe-de-kham-tuyen-kham-vbct20858-282149.aspx" target="_blank" rel="noopener" class="nav-link-btn nav-qd">📜 Văn bản QĐ 1613/BYT ↗</a>
+    </div>
+</header>
+
+
 <div class="container">
     <div class="left-col">
-        <!-- KHUNG 1: HÀNH CHÍNH -->
         <div class="section-box">
             <div class="section-title">
                 <span>1. Thông tin hành chính</span>
                 <span id="age-alert" class="badge" style="font-size:14px;">Chờ năm sinh</span>
             </div>
             <div class="grid-2">
-                <div>
-                    <label>Họ và tên</label>
-                    <input type="text" id="fullname" placeholder="Nguyễn Văn A" autofocus>
-                </div>
-                <div>
-                    <label>Năm sinh</label>
-                    <input type="number" id="birthyear" placeholder="1995" oninput="calcAll()">
-                </div>
+                <div><label>Họ và tên</label><input type="text" id="fullname" placeholder="Nguyễn Văn A" autofocus></div>
+                <div><label>Năm sinh</label><input type="number" id="birthyear" placeholder="1995" oninput="calcAll()"></div>
             </div>
             <div class="gender-row">
                 <button type="button" class="g-btn active" id="btn-nam" onclick="setGender('Nam')">👨 NAM</button>
@@ -80,85 +95,51 @@
             </div>
         </div>
 
-        <!-- KHUNG 2: THỂ LỰC -->
         <div class="section-box">
             <div class="section-title">
                 <span>2. Đánh giá Thể lực</span>
                 <span id="res-theluc" class="badge">Chờ nhập</span>
             </div>
             <div class="grid-3">
-                <div>
-                    <label>Chiều cao (cm)</label>
-                    <input type="number" id="height" placeholder="165" oninput="calcAll()">
-                </div>
-                <div>
-                    <label>Cân nặng (kg)</label>
-                    <input type="number" id="weight" placeholder="55" oninput="calcAll()">
-                </div>
-                <div>
-                    <label>Vòng ngực (cm)</label>
-                    <input type="number" id="chest" placeholder="83" oninput="calcAll()">
-                </div>
+                <div><label>Chiều cao (cm)</label><input type="number" id="height" placeholder="165" oninput="calcAll()"></div>
+                <div><label>Cân nặng (kg)</label><input type="number" id="weight" placeholder="55" oninput="calcAll()"></div>
+                <div><label>Vòng ngực (cm)</label><input type="number" id="chest" placeholder="83" oninput="calcAll()"></div>
             </div>
             <div class="note-text" id="detail-theluc">Chỉ tính CC, CN, Vòng ngực (lấy mức nặng nhất).</div>
         </div>
 
-        <!-- KHUNG 3: NỘI TIẾT - BMI -->
         <div class="section-box">
             <div class="section-title">
                 <span>3. Khám Nội tiết (BMI)</span>
                 <span id="res-bmi" class="badge">Chờ nhập</span>
             </div>
             <div class="grid-2">
-                <div>
-                    <label>Chỉ số BMI tự tính</label>
-                    <input type="text" id="bmi-val" readonly value="--.--" style="background:var(--soft);">
-                </div>
-                <div>
-                    <label>Ghi chú ICD</label>
-                    <input type="text" id="bmi-icd" readonly value="Bình thường" style="background:var(--soft); font-size:17px;">
-                </div>
+                <div><label>Chỉ số BMI tự tính</label><input type="text" id="bmi-val" readonly value="--.--" style="background:#f8fafc;"></div>
+                <div><label>Ghi chú ICD</label><input type="text" id="bmi-icd" readonly value="Bình thường" style="background:#f8fafc; font-size:17px;"></div>
             </div>
         </div>
 
-        <!-- KHUNG 4: TUẦN HOÀN -->
         <div class="section-box">
             <div class="section-title">
                 <span>4. Tuần hoàn (Mạch & Huyết áp)</span>
                 <span id="res-tuanhoan" class="badge">Chờ nhập</span>
             </div>
             <div class="grid-3">
-                <div>
-                    <label>HA Tối đa</label>
-                    <input type="number" id="sbp" placeholder="120" oninput="calcAll()">
-                </div>
-                <div>
-                    <label>HA Tối thiểu</label>
-                    <input type="number" id="dbp" placeholder="80" oninput="calcAll()">
-                </div>
-                <div>
-                    <label>Mạch (lần/phút)</label>
-                    <input type="number" id="pulse" placeholder="72" oninput="calcAll()">
-                </div>
+                <div><label>HA Tối đa</label><input type="number" id="sbp" placeholder="120" oninput="calcAll()"></div>
+                <div><label>HA Tối thiểu</label><input type="number" id="dbp" placeholder="80" oninput="calcAll()"></div>
+                <div><label>Mạch (lần/phút)</label><input type="number" id="pulse" placeholder="72" oninput="calcAll()"></div>
             </div>
-            <div class="note-text" id="detail-tuanhoan">Tự chia nhóm: Dưới 30t & Từ 30t trở lên (HATT >140 hoặc HATTr >90: Theo dõi I10).</div>
+            <div class="note-text" id="detail-tuanhoan">Tự chia nhóm: Dưới 30t & Từ 30t trở lên (HATT ≥140 hoặc HATTr ≥90: Theo dõi I10).</div>
         </div>
 
-        <!-- KHUNG 5: KHÁM MẮT -->
         <div class="section-box">
             <div class="section-title">
                 <span>5. Khám Mắt (Tổng 2 mắt)</span>
                 <span id="res-mat" class="badge">Chờ nhập</span>
             </div>
             <div class="grid-3">
-                <div>
-                    <label>Mắt Phải (/10)</label>
-                    <input type="number" id="eye-r" min="0" max="10" placeholder="10" oninput="calcAll()">
-                </div>
-                <div>
-                    <label>Mắt Trái (/10)</label>
-                    <input type="number" id="eye-l" min="0" max="10" placeholder="10" oninput="calcAll()">
-                </div>
+                <div><label>Mắt Phải (/10)</label><input type="number" id="eye-r" min="0" max="10" placeholder="10" oninput="calcAll()"></div>
+                <div><label>Mắt Trái (/10)</label><input type="number" id="eye-l" min="0" max="10" placeholder="10" oninput="calcAll()"></div>
                 <div>
                     <label>Tình trạng kính</label>
                     <select id="has-glasses" onchange="calcAll()" style="font-size:16px;">
@@ -174,150 +155,65 @@
         <button type="button" class="btn-sub" onclick="resetForm()">🔄 Nhập người tiếp theo</button>
     </div>
 
-
-
-
-
-
-
-    <!-- CỘT PHẢI: DANH SÁCH + LOGO GÓC PHẢI + LINK MEDINET + SEARCH ICD -->
     <div class="right-col">
         <div class="section-box">
             <div class="section-title">
-                <span>Danh sách đã khám (<span id="total-count">0</span>)</span>
-                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                    <a href="https://quanlyskcd.medinet.org.vn/account/login" target="_blank" class="btn-medinet">🏥 Quản lý SKCĐ (Medinet)</a>
-                    <button type="button" class="btn-x" style="background:#16a34a" onclick="exportExcel()">📥 Excel</button>
-                    <button type="button" class="btn-x" style="background:#dc2626" onclick="exportPDF(this)">📄 PDF</button>
-                    <button type="button" id="btn-clear" class="btn-x" style="background:#fee2e2; color:#dc2626" onclick="clearAll()">🗑️ Xóa hết</button>
-                    
-                    <!-- LOGO BÁNH RĂNG VECTOR GÓC PHẢI (Tự hiển thị, không cần file ngoài) -->
-                    <svg width="60" height="60" viewBox="0 0 100 100" style="flex-shrink:0;" title="Logo B&H">
-                        <defs>
-                            <linearGradient id="brass" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#e5c88b"/>
-                                <stop offset="50%" stop-color="#b59454"/>
-                                <stop offset="100%" stop-color="#7c602c"/>
-                            </linearGradient>
-                        </defs>
-                        <circle cx="50" cy="50" r="42" fill="url(#brass)" stroke="#5c451d" stroke-width="2" stroke-dasharray="6 3"/>
-                        <circle cx="50" cy="50" r="36" fill="url(#brass)" stroke="#423012" stroke-width="2"/>
-                        <circle cx="50" cy="50" r="28" fill="#1e1e1e" stroke="#d4b475" stroke-width="2"/>
-                        <circle cx="38" cy="44" r="7" fill="none" stroke="#c8a86b" stroke-width="2" stroke-dasharray="3 2"/>
-                        <circle cx="62" cy="40" r="6" fill="none" stroke="#c8a86b" stroke-width="2" stroke-dasharray="2.5 1.5"/>
-                        <text x="50" y="57" text-anchor="middle" fill="#e2e8f0" font-family="Georgia, serif" font-weight="bold" font-size="22">B&amp;H</text>
-                    </svg>
+                <span>📋 Danh sách đã khám (<span id="total-count">0</span>)</span>
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <button type="button" onclick="exportExcel()" style="padding:10px 16px; background:#0d9488; color:#fff; border:none; border-radius:10px; font-weight:800; font-size:15px; cursor:pointer;">📥 Xuất Excel</button>
+                    <button type="button" onclick="clearAll()" style="padding:10px 14px; background:#fee2e2; color:#dc2626; border:none; border-radius:10px; font-weight:800; font-size:15px; cursor:pointer;">🗑️ Xóa hết</button>
                 </div>
             </div>
-
             <div class="table-wrap">
                 <table>
                     <thead>
-                        <tr>
-                            <th>STT</th>
-                            <th>Họ tên (Năm sinh)</th>
-                            <th>Thể lực</th>
-                            <th>BMI</th>
-                            <th>Tuần hoàn</th>
-                            <th>Mắt</th>
-                            <th>Chung</th>
-                            <th></th>
-                        </tr>
+                        <tr><th>STT</th><th>Họ tên (Năm sinh)</th><th>Thể lực</th><th>BMI</th><th>Tuần hoàn</th><th>Mắt</th><th>Chung</th><th></th></tr>
                     </thead>
                     <tbody id="table-body"></tbody>
                 </table>
             </div>
         </div>
 
-        <!-- TRA CỨU ICD-10 + GOOGLE -->
         <div class="section-box">
             <div class="section-title">
-                <span>🔍 Tra cứu mã ICD-10</span>
-                <a href="https://dulieuphapluat.vn" target="_blank" rel="noopener" class="btn-medinet" style="background:#e0f2fe;color:#0369a1;box-shadow:none;">↗ Cổng tra cứu đầy đủ</a>
+                <span>🔍 Tra cứu mã bệnh ICD-10 (TT 06/2026/TT-BYT)</span>
+                <a href="https://dulieuphapluat.vn/cong-cu/tra-cuu-ma-benh-icd.html" target="_blank" rel="noopener" style="padding:8px 14px; background:#e0f2fe; color:#0369a1; text-decoration:none; border-radius:8px; font-size:14px; font-weight:800;">↗ Mở trang tra cứu</a>
             </div>
-            <div class="search-bar">
-                <input type="text" id="icd-search-input" placeholder="Gõ tên bệnh hoặc mã ICD (I10, béo phì, cận thị, sâu răng...)" oninput="searchICD()" onkeydown="if(event.key==='Enter')openGoogle()">
-                <a id="g-btn" class="btn-google" href="https://www.google.com/search?q=ICD-10" target="_blank" rel="noopener noreferrer" onclick="if(!document.getElementById('icd-search-input').value.trim()){event.preventDefault();toast('Gõ từ khóa hoặc mã bệnh trước khi tìm trên Google');}">🔎 Tìm trên Google</a>
-                <button type="button" class="btn-clear" onclick="document.getElementById('icd-search-input').value='';searchICD();">Xóa</button>
-            </div>
-            <div class="hint">Gõ để lọc danh mục nhanh bên dưới. Nhấn Enter hoặc nút Google để tìm rộng hơn (tự thêm "ICD-10" vào từ khóa).</div>
-            <div class="icd-results" id="icd-search-results"></div>
+
+
+
+ <form class="google-icd-bar" action="https://google.com" method="get" target="_blank" onsubmit="prepareGoogleICD()">
+    <input type="text" id="google-icd-input" placeholder="Gõ tên bệnh hoặc mã bệnh (VD: i10, viêm họng)..." autocomplete="off">
+    <input type="hidden" name="q" id="google-icd-hidden">
+    <button type="submit" class="google-icd-btn">🌐 Tìm Google ICD 2026</button>
+</form>
+
+
+
+
+            <iframe class="icd-frame" src="https://dulieuphapluat.vn/cong-cu/tra-cuu-ma-benh-icd.html" title="Tra cứu mã bệnh ICD-10" loading="lazy"></iframe>
         </div>
     </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
 <script>
     let gender = 'Nam';
-    let records = [];
-    try { records = JSON.parse(localStorage.getItem('ksk_1613')) || []; } catch (e) {}
-    function persist() { try { persist(); } catch (e) {} }
-    const esc = x => String(x).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    let toastT;
-    function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600); }
+    let records = JSON.parse(localStorage.getItem('ksk_1613')) || [];
     let currentData = {};
     const colors = { 1: 'var(--t1)', 2: 'var(--t2)', 3: 'var(--t3)', 4: 'var(--t4)', 5: 'var(--t5)' };
 
-    // Danh mục mã ICD-10 thường gặp trong KSK (tìm trực tiếp không cần internet)
-    const icdLibrary = [
-        { code: 'I10', name: 'Bệnh tăng huyết áp vô căn (nguyên phát)', alias: 'cao huyet ap tang xung' },
-        { code: 'I95', name: 'Huyết áp thấp (hạ huyết áp)', alias: 'tụt huyet ap' },
-        { code: 'E66.0', name: 'Béo phì do thừa năng lượng', alias: 'beo phi thua can bmi cao' },
-        { code: 'E11', name: 'Bệnh đái tháo đường típ 2', alias: 'tieu duong duong huyet cao' },
-        { code: 'E78', name: 'Rối loạn chuyển hóa lipoprotein và tăng lipid máu', alias: 'mo mau cao' },
-        { code: 'H52.1', name: 'Cận thị', alias: 'can thi deo kinh mat kem' },
-        { code: 'H52.0', name: 'Viễn thị', alias: 'vien thi' },
-        { code: 'H52.2', name: 'Loạn thị', alias: 'loan thi kinh' },
-        { code: 'H57.2', name: 'Tật khúc xạ có đeo kính điều chỉnh', alias: 'co kinh deo kinh' },
-        { code: 'K08.1', name: 'Mất răng do tai nạn, nhổ răng hoặc bệnh nha chu', alias: 'mat rang' },
-        { code: 'K02', name: 'Sâu răng', alias: 'sau rang' },
-        { code: 'K29', name: 'Viêm dạ dày và tá tràng', alias: 'dau bao tu da day' },
-        { code: 'K21', name: 'Bệnh trào ngược dạ dày - thực quản', alias: 'trao nguoc' },
-        { code: 'J02', name: 'Viêm họng cấp tính', alias: 'viem hong dau hong' },
-        { code: 'J32', name: 'Viêm xoang mạn tính', alias: 'viem xoang' },
-        { code: 'H66', name: 'Viêm tai giữa có mủ / không xác định', alias: 'viem tai' },
-        { code: 'M54', name: 'Đau lưng / Đau thần kinh tọa', alias: 'dau lung cot song' },
-        { code: 'M47', name: 'Thoái hóa đốt sống', alias: 'thoai hoa cot song gai' },
-        { code: 'K76', name: 'Gan nhiễm mỡ', alias: 'gan nhiem mo' },
-        { code: 'N20', name: 'Sỏi thận và niệu quản', alias: 'soi than' }
-    ];
+    
+function prepareGoogleICD() {
+    const q = document.getElementById('google-icd-input').value.trim();
+    document.getElementById('google-icd-hidden').value = q 
+        ? `${q} mã bệnh ICD 10 BYT 2026` 
+        : `tra cứu mã bệnh ICD 10 thông tư 06/2026/TT-BYT`;
+}
 
-    function removeTone(str) {
-        return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
-    }
 
-    function googleUrl(q) { return 'https://www.google.com/search?q=' + encodeURIComponent('ICD-10 ' + q); }
-    function openGoogle() { document.getElementById('g-btn').click(); }
-    function searchICD() {
-        const raw = document.getElementById('icd-search-input').value.trim();
-        const kw = removeTone(raw);
-        document.getElementById('g-btn').href = googleUrl(raw);
-        const box = document.getElementById('icd-search-results');
-        if (!kw) { box.innerHTML = '<div class="hint" style="padding:12px;margin:0">Gõ mã (ví dụ: I10, E66, H52) hoặc tên bệnh để tra nhanh...</div>'; return; }
-        const matched = icdLibrary.filter(it => removeTone(it.code).includes(kw) || removeTone(it.name).includes(kw) || it.alias.includes(kw));
-        box.innerHTML = (matched.length ? matched.map(m => `<div class="icd-item" onclick="copyICD(this,'${m.code}')" title="Bấm để sao chép mã ${m.code}"><div><span class="icd-code">${m.code}</span> — ${esc(m.name)}</div><span class="copy-tag">Copy</span></div>`).join('') : '<div class="hint" style="padding:12px;margin:0;color:#dc2626">Không thấy trong danh mục nhanh.</div>')
-            + `<a class="g-link" href="${googleUrl(esc(raw))}" target="_blank" rel="noopener">🔎 Tìm "${esc(raw)}" trên Google ↗</a>`;
-    }
-    function copyICD(el, code) {
-        const done = () => toast('Đã sao chép mã ICD: ' + code);
-        const fallback = () => {
-            let ok = false;
-            try {
-                const t = document.createElement('textarea');
-                t.value = code; t.style.cssText = 'position:fixed;left:-9999px;top:0;';
-                document.body.appendChild(t); t.select(); ok = document.execCommand('copy'); t.remove();
-            } catch (e) {}
-            if (ok) return done();
-            try {
-                const r = document.createRange(); r.selectNodeContents(el.querySelector('.icd-code'));
-                const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
-            } catch (e) {}
-            toast('Mã ' + code + ' đã được bôi đen, nhấn Ctrl+C để sao chép');
-        };
-        try { navigator.clipboard.writeText(code).then(done, fallback); } catch (e) { fallback(); }
-    }
+
+
 
     function setGender(g) {
         gender = g;
@@ -366,7 +262,7 @@
     function gradeTuanHoan(sbp, dbp, pulse, age) {
         let gHA = 0, gM = 0, icdHA = '';
         if (sbp && dbp) {
-            if (sbp > 140 || dbp > 90) icdHA = 'Theo dõi I10';
+            if (sbp >= 140 || dbp >= 90) icdHA = 'Theo dõi I10';
             if (age < 30) {
                 let gS = sbp < 100 || sbp > 140 ? 4 : sbp >= 136 ? 3 : sbp >= 126 ? 2 : 1;
                 let gD = dbp < 60 || dbp > 95 ? 4 : dbp >= 90 ? 3 : (dbp < 65 || dbp > 85) ? 2 : 1;
@@ -398,6 +294,8 @@
         }
         return { grade: g, sum: sumEye, icdEye };
     }
+
+
     function calcAll() {
         const curYear = new Date().getFullYear();
         const by = parseInt(document.getElementById('birthyear').value);
@@ -466,14 +364,14 @@
     }
 
     function saveRecord() {
-        if (!currentData.finalGrade) return toast('Vui lòng nhập ít nhất một chỉ số khám!');
+        if (!currentData.finalGrade) return alert('Vui lòng nhập ít nhất một chỉ số khám!');
         records.unshift({
             id: Date.now(),
             name: document.getElementById('fullname').value.trim() || 'Chưa nhập tên',
             birthYear: document.getElementById('birthyear').value.trim() || '-',
             gender, ...currentData
         });
-        persist();
+        localStorage.setItem('ksk_1613', JSON.stringify(records));
         renderTable();
         resetForm();
     }
@@ -483,7 +381,7 @@
         document.getElementById('table-body').innerHTML = records.map((r, i) => `
             <tr>
                 <td>${records.length - i}</td>
-                <td><b>${esc(r.name)}</b><br><small style="color:var(--text-muted)">${r.birthYear} - ${r.gender}</small>${r.icdList ? `<br><small style="color:#dc2626;font-weight:700;">ICD: ${esc(r.icdList)}</small>` : ''}</td>
+                <td><b>${r.name}</b><br><small style="color:#64748b">${r.birthYear} - ${r.gender}</small>${r.icdList ? `<br><small style="color:#dc2626;font-weight:700;">ICD: ${r.icdList}</small>` : ''}</td>
                 <td>${r.tl ? 'Loại ' + r.tl : '-'}</td>
                 <td>${r.gBmi ? `Loại ${r.gBmi} (${r.bmi})` : '-'}</td>
                 <td>${r.th ? 'Loại ' + r.th : '-'}</td>
@@ -494,14 +392,8 @@
         `).join('');
     }
 
-    function delRow(id) { records = records.filter(x => x.id !== id); persist(); renderTable(); }
-    let clearArm = false;
-    function clearAll() {
-        if (!records.length) return;
-        const b = document.getElementById('btn-clear');
-        if (!clearArm) { clearArm = true; b.textContent = '⚠️ Bấm lần nữa để xóa'; setTimeout(() => { clearArm = false; b.textContent = '🗑️ Xóa hết'; }, 3500); return; }
-        clearArm = false; b.textContent = '🗑️ Xóa hết'; records = []; persist(); renderTable();
-    }
+    function delRow(id) { records = records.filter(x => x.id !== id); localStorage.setItem('ksk_1613', JSON.stringify(records)); renderTable(); }
+    function clearAll() { if (records.length && confirm('Xóa toàn bộ danh sách?')) { records = []; localStorage.setItem('ksk_1613', JSON.stringify(records)); renderTable(); } }
 
     function resetForm() {
         ['fullname', 'birthyear', 'height', 'weight', 'chest', 'sbp', 'dbp', 'pulse', 'eye-r', 'eye-l'].forEach(id => document.getElementById(id).value = '');
@@ -512,94 +404,20 @@
         document.getElementById('fullname').focus();
     }
 
-    let dl = null;
-    (async () => { try { dl = await claude.use("downloads"); } catch (e) {} })();
-    async function saveFile(name, data) {
-        if (!dl) return toast('Chưa tải được file ở chế độ xem này. Hãy mở trang trong claude.ai.');
-        try { await dl.save({ filename: name, data }); } catch (e) { if (!e || e.code !== 'declined') toast('Không lưu được file: ' + ((e && e.message) || '')); }
-    }
-    const stamp = () => new Date().toISOString().slice(0, 10);
-    const gradeTxt = g => typeof g === 'number' ? 'Loại ' + g : g;
-    const ordered = () => [...records].reverse();
-
     function exportExcel() {
-        if (!records.length) return toast('Danh sách trống!');
-        const headers = ['STT', 'Họ tên', 'Năm sinh', 'Giới', 'CC (cm)', 'CN (kg)', 'Ngực (cm)', 'Loại Thể lực', 'BMI', 'Loại BMI', 'HA', 'Mạch', 'Loại Tuần hoàn', 'Thị lực', 'Loại Mắt', 'Ghi chú ICD', 'Xếp loại chung'];
-        const rows = ordered().map((r, i) => [i + 1, r.name, r.birthYear, r.gender, r.h, r.w, r.c, r.tl || '', r.bmi, r.gBmi || '', r.ha, r.pulse, r.th || '', r.eye, r.gMat || '', r.icdList || '', gradeTxt(r.finalGrade)]);
-        const ws = XLSX.utils.aoa_to_sheet([headers, ...rows]);
-        ws['!cols'] = [6, 26, 10, 7, 9, 9, 10, 12, 8, 10, 10, 8, 14, 18, 10, 22, 16].map(w => ({ wch: w }));
-        const wb = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(wb, ws, 'KSK 1613');
-        saveFile(`KSK_1613_${stamp()}.xlsx`, XLSX.write(wb, { bookType: 'xlsx', type: 'array' }));
+        if (!records.length) return alert('Danh sách trống!');
+        const headers = ['STT', 'Họ tên', 'Năm sinh', 'Giới', 'CC', 'CN', 'Ngực', 'Loại Thể lực', 'BMI', 'Loại BMI', 'HA', 'Mạch', 'Loại Tuần hoàn', 'Thị lực', 'Loại Mắt', 'Ghi chú ICD', 'Xếp loại chung'];
+        const rows = [...records].reverse().map((r, i) => [
+            i + 1, `"${r.name}"`, r.birthYear, r.gender, r.h, r.w, r.c, r.tl || '', r.bmi, r.gBmi || '', r.ha, r.pulse, r.th || '', `"${r.eye}"`, r.gMat || '', `"${r.icdList || ''}"`, r.finalGrade
+        ]);
+        const csv = '\uFEFF' + [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+        a.download = `KSK_1613_${new Date().toISOString().slice(0,10)}.csv`;
+        a.click();
     }
-
-    async function exportPDF(btn) {
-        if (!records.length) return toast('Danh sách trống!');
-        const old = btn.textContent; btn.textContent = '⏳ Đang tạo...'; btn.disabled = true;
-        let host;
-        try {
-            const { jsPDF } = window.jspdf;
-            const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
-            const W = pdf.internal.pageSize.getWidth(), H = pdf.internal.pageSize.getHeight();
-            const data = ordered(), per = 16, pages = Math.ceil(data.length / per);
-            host = document.createElement('div');
-            host.style.cssText = 'position:fixed;left:-99999px;top:0;width:1400px;background:#fff;color:#000;padding:24px;font-family:Segoe UI,Arial,sans-serif;';
-            document.body.appendChild(host);
-            const heads = ['STT', 'Họ tên', 'Năm sinh', 'Giới', 'CC/CN/Ngực', 'Thể lực', 'BMI', 'HA / Mạch', 'Tuần hoàn', 'Thị lực', 'Mắt', 'ICD', 'Chung'];
-            for (let p = 0; p < pages; p++) {
-                const part = data.slice(p * per, (p + 1) * per);
-                host.innerHTML = `<div style="font-size:26px;font-weight:800;text-align:center;color:#0e7490">DANH SÁCH PHÂN LOẠI SỨC KHỎE - QĐ 1613/BYT</div>
-                <div style="text-align:center;margin:4px 0 14px;font-size:15px">Ngày xuất: ${new Date().toLocaleDateString('vi-VN')} - Tổng: ${data.length} người - Trang ${p + 1}/${pages}</div>
-                <table style="width:100%;border-collapse:collapse;font-size:14px"><tr style="background:#cffafe">${heads.map(h => `<th style="border:1px solid #64748b;padding:7px">${h}</th>`).join('')}</tr>
-                ${part.map((r, i) => `<tr style="text-align:center">${[p * per + i + 1, esc(r.name), esc(r.birthYear), r.gender, [r.h, r.w, r.c].map(v => v || '-').join('/'), r.tl || '-', r.bmi ? `${r.bmi} (L${r.gBmi})` : '-', `${r.ha || '-'} / ${r.pulse || '-'}`, r.th || '-', esc(r.eye) || '-', r.gMat || '-', esc(r.icdList || '') || '-', `<b>${esc(gradeTxt(r.finalGrade))}</b>`].map((v, k) => `<td style="border:1px solid #94a3b8;padding:6px;${k === 1 ? 'text-align:left' : ''}">${v}</td>`).join('')}</tr>`).join('')}</table>`;
-                const cv = await html2canvas(host, { scale: 2, backgroundColor: '#fff' });
-                if (p) pdf.addPage();
-                const w = W - 16, h = Math.min(H - 16, cv.height * w / cv.width);
-                pdf.addImage(cv.toDataURL('image/jpeg', 0.92), 'JPEG', 8, 8, w, h);
-            }
-            await saveFile(`KSK_1613_${stamp()}.pdf`, pdf.output('arraybuffer'));
-        } catch (e) { toast('Lỗi tạo PDF: ' + ((e && e.message) || e)); }
-        if (host) host.remove();
-        btn.textContent = old; btn.disabled = false;
-    }
-
-    // Đổi nền trắng / đen
-    function curTheme() { return document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
-    function applyTheme(t) {
-        document.documentElement.dataset.theme = t;
-        document.getElementById('theme-btn').textContent = t === 'dark' ? '☀️ Nền trắng' : '🌙 Nền đen';
-    }
-    function toggleTheme() {
-        const t = curTheme() === 'dark' ? 'light' : 'dark';
-        applyTheme(t);
-        try { localStorage.setItem('ksk_theme', t); } catch (e) {}
-    }
-    (() => { let t = null; try { t = localStorage.getItem('ksk_theme'); } catch (e) {} applyTheme(t === 'dark' || t === 'light' ? t : curTheme()); })();
 
     renderTable();
-    searchICD();
-
-    // Bộ đếm lượt xem (dùng chung, lưu trên máy chủ)
-    (async () => {
-        try {
-            const db = await Promise.race([claude.use("db"), new Promise(r => setTimeout(() => r(null), 10000))]);
-            if (!db) return;
-            const ref = db.doc("stats/views");
-            const snap = await ref.get();
-            let n = snap.exists ? (Number(snap.data().count) || 0) : 0;
-            const show = v => { document.getElementById('views-n').textContent = v.toLocaleString('vi-VN'); document.getElementById('views').hidden = false; };
-            show(n);
-            if (snap.metadata && snap.metadata.fromCache) return;
-            let counted = false;
-            try { counted = sessionStorage.getItem('ksk_viewed') === '1'; } catch (e) {}
-            if (counted) return;
-            try {
-                await ref.set({ count: n + 1 });
-                show(n + 1);
-                try { sessionStorage.setItem('ksk_viewed', '1'); } catch (e) {}
-            } catch (e) { /* người xem không có quyền ghi: chỉ hiển thị số hiện tại */ }
-        } catch (e) {}
-    })();
 </script>
 </body>
 </html>
