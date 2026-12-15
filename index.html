@@ -148,7 +148,7 @@
                     </select>
                 </div>
             </div>
-            <div class="note-text" id="detail-mat">Tính theo tổng thị lực 2 mắt (có kính hạ 1 bậc, xuất mã H52.7).</div>
+            <div class="note-text" id="detail-mat">Tính theo tổng thị lực 2 mắt (có kính hạ 1 bậc, gợi ý H52.7).</div>
         </div>
 
         <button type="button" class="btn-main" onclick="saveRecord()">➕ LƯU VÀO DANH SÁCH</button>
@@ -346,7 +346,7 @@ function prepareGoogleICD() {
         setBadge('res-mat', mat.grade);
         document.getElementById('detail-mat').innerHTML = mat.grade
             ? `Tổng 2 mắt: <b>${mat.sum}/10</b> ${mat.icdEye ? `— <b style="color:#dc2626;">Mã ICD: ${mat.icdEye}</b>` : ''}`
-            : 'Tính theo tổng thị lực 2 mắt (có kính hạ 1 bậc, xuất mã H57.2).';
+            : 'Tính theo tổng thị lực 2 mắt (có kính hạ 1 bậc, gợi ý H57.2).';
 
         const allGrades = [tl.max, gBmi, th.max, mat.grade].filter(x => x > 0);
         const finalGrade = (by && age < 15) ? 'KPL (<15t)' : (allGrades.length ? Math.max(...allGrades) : 0);
